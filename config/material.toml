@@ -1,0 +1,18 @@
+# BGO (Bi4Ge3O12) material properties
+# Used by laser-ablation model via src/material.py
+
+[info]
+name = "BGO"
+formula = "Bi4Ge3O12"
+
+[bandgap]
+crystalline_eV = 5.17
+amorphous_eV   = 3.26
+
+[density]
+g_cm3 = 7.13
+
+[thermal]
+melting_point_K                = 1323
+specific_heat_capacity_J_gK    = 0.38
+thermal_conductivity_W_cmK     = 0.013

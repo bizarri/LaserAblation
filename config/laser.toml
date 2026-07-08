@@ -1,0 +1,24 @@
+# Laser characterization parameters
+# Used by laser-ablation model via src/laser.py
+
+[info]
+description = "Default placeholder parameters -- replace with your setup"
+
+[wavelength]
+nm = 800
+
+[focus]
+beam_waist_um = 1.0
+
+# Beam intensity profile:
+#   gaussian          F(r) = F0 * exp(-2 r^2 / w0^2)               [TEM00, default]
+#   tophat            F(r) = F0                     for r ≤ w0     [flat-top / homogenised]
+#                      F(r) = 0                     for r > w0
+#   super_gaussian    F(r) = F0 * exp(-2 (r / w0)^p)  with p ≥ 2  [smoothly interpolates]
+[beam]
+type = "gaussian"
+# exponent_p = 4     # only used when type = "super_gaussian"
+
+[pulse]
+energy_uJ        = 4.2
+repetition_rate_Hz = 1000
