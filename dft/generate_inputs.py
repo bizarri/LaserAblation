@@ -26,10 +26,11 @@ from ase.spacegroup import crystal
 
 A = 10.5193  # lattice constant [Å]
 
+# Downloaded from SSSP 1.2.1 PBE efficiency (materialscloud archive)
 PSEUDOPOTENTIALS = {
-    "Bi": "Bi.pbe-dn-kjpaw_psl.1.0.0.UPF",
-    "Ge": "Ge.pbe-n-kjpaw_psl.1.0.0.UPF",
-    "O":  "O.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "Bi": "Bi_pbe_v1.uspp.F.UPF",
+    "Ge": "ge_pbe_v1.4.uspp.F.UPF",
+    "O":  "O.pbe-n-kjpaw_psl.0.1.UPF",
 }
 
 

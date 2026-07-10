@@ -30,10 +30,14 @@ pip install ase numpy matplotlib
 Download the **PBEsol efficiency** set from:
 https://www.materialscloud.org/discover/sssp/table/pbe/efficiency
 
-Direct download links (right-click → "Save link as…" → `pseudos/`):
-- https://www.quantum-espresso.org/upf_files/Bi.pbe-dn-kjpaw_psl.1.0.0.UPF
-- https://www.quantum-espresso.org/upf_files/Ge.pbe-n-kjpaw_psl.1.0.0.UPF
-- https://www.quantum-espresso.org/upf_files/O.pbe-n-kjpaw_psl.1.0.0.UPF
+Extract the three files needed:
+```bash
+cd dft/pseudos
+tar xzf /path/to/SSSP_1.2.1_PBE_efficiency.tar.gz \
+    Bi_pbe_v1.uspp.F.UPF \
+    ge_pbe_v1.4.uspp.F.UPF \
+    O.pbe-n-kjpaw_psl.0.1.UPF
+```
 
 These are SSSP pseudopotentials (the QE-recommended library), hosted
 on the QE website for convenience.

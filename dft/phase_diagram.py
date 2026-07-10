@@ -118,9 +118,10 @@ def write_phase_input(phase_name, data, pseudo_dir="./pseudos"):
     outdir = Path("inputs") / "phases"
     outdir.mkdir(parents=True, exist_ok=True)
 
-    pp = {"Bi": "Bi.pbe-dn-kjpaw_psl.1.0.0.UPF",
-          "Ge": "Ge.pbe-n-kjpaw_psl.1.0.0.UPF",
-          "O":  "O.pbe-n-kjpaw_psl.1.0.0.UPF"}
+    # Downloaded from SSSP 1.2.1 PBE efficiency (materialscloud archive)
+    pp = {"Bi": "Bi_pbe_v1.uspp.F.UPF",
+          "Ge": "ge_pbe_v1.4.uspp.F.UPF",
+          "O":  "O.pbe-n-kjpaw_psl.0.1.UPF"}
 
     species = sorted(set(a for a, *_ in data["coords"]))
 

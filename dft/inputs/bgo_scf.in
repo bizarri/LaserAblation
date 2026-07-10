@@ -27,9 +27,9 @@ CELL_PARAMETERS (angstrom)
   0.000000  10.519300  0.000000
   0.000000  0.000000  10.519300
 ATOMIC_SPECIES
-  Bi  Bi.pbe-dn-kjpaw_psl.1.0.0.UPF
-  Ge  Ge.pbe-n-kjpaw_psl.1.0.0.UPF
-  O  O.pbe-n-kjpaw_psl.1.0.0.UPF
+  Bi  Bi_pbe_v1.uspp.F.UPF
+  Ge  ge_pbe_v1.4.uspp.F.UPF
+  O  O.pbe-n-kjpaw_psl.0.1.UPF
 ATOMIC_POSITIONS crystal
   Bi  0.33753000  0.33753000  0.33753000
   Bi  0.16247000  0.66247000  0.83753000
