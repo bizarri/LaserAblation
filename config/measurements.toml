@@ -1,67 +1,84 @@
+# ──────────────────────────────────────────────────────────────
+# Design of experiments — fill in as you collect data
+# See DOE notes: ∂depth/∂ln(E) = δ, ∂depth/∂ln(v) = δ·(ξ−2)
+# ──────────────────────────────────────────────────────────────
+
 [info]
-description = "Synthetic data from Fth1=0.5, delta=0.15, xi=0.75, w0=1"
+description = "BGO ablation data — 1 kHz, 800 nm, Gaussian"
 
 [laser]
-w0_um = 1.0
+w0_um    = 1.0   # ← measure independently if possible (knife-edge / camera)
 f_rep_Hz = 1000
 
 [fit]
 params = ["Fth1", "delta", "xi"]
 Fth1_guess = 1.0
-delta_guess = 0.3
-xi_guess   = 0.9
+delta_guess = 0.2
+xi_guess   = 0.8
 
+# ──────────────────────────────────────────────────────────────
+# PHASE 1 — Constrain δ via pulse-energy variation
+#   Fix v ≈ 10 µm/s, scan E over ~2× range
+#   Slope depth vs ln(E) = δ
+# ──────────────────────────────────────────────────────────────
 [[rows]]
-v_um_s = 1
-E_uJ   = 4.2
-width_um = 5.618
-depth_um = 2.367
-
-[[rows]]
-v_um_s = 100
-E_uJ   = 4.2
-width_um = 4.478
-depth_um = 1.504
-
-[[profiles]]
-v_um_s = 2
-E_uJ   = 4.2
-data = [
-  [-3.200, 0.000], [-2.743, 0.057], [-2.286, 0.793], [-1.829, 1.393],
-  [-1.371, 1.830], [-0.914, 2.097], [-0.457, 2.200], [0.000, 2.206],
-  [0.457, 2.200], [0.914, 2.097], [1.371, 1.830], [1.829, 1.393],
-  [2.286, 0.793], [2.743, 0.057], [3.200, 0.000],
-]
-
-[[profiles]]
 v_um_s = 10
-E_uJ   = 4.2
-data = [
-  [-3.000, 0.000], [-2.571, 0.000], [-2.143, 0.621], [-1.714, 1.175],
-  [-1.286, 1.577], [-0.857, 1.826], [-0.429, 1.923], [0.000, 1.929],
-  [0.429, 1.923], [0.857, 1.826], [1.286, 1.577], [1.714, 1.175],
-  [2.143, 0.621], [2.571, 0.000], [3.000, 0.000],
-]
+E_uJ   = # e.g. 2.0
+depth_um = #
+width_um = #
 
-[[profiles]]
-v_um_s = 80
-E_uJ   = 4.2
-data = [
-  [-2.800, 0.000], [-2.400, 0.000], [-2.000, 0.450], [-1.600, 0.894],
-  [-1.200, 1.214], [-0.800, 1.407], [-0.400, 1.498], [0.000, 1.504],
-  [0.400, 1.498], [0.800, 1.407], [1.200, 1.214], [1.600, 0.894],
-  [2.000, 0.450], [2.400, 0.000], [2.800, 0.000],
-]
+[[rows]]
+v_um_s = 10
+E_uJ   = # e.g. 4.2
+depth_um = #
+width_um = #
 
-# Optional: Bayesian priors (defaults used if absent)
+[[rows]]
+v_um_s = 10
+E_uJ   = # e.g. 8.0
+depth_um = #
+width_um = #
+
+# ──────────────────────────────────────────────────────────────
+# PHASE 2 — Constrain ξ via scan-speed variation
+#   Fix E (same as above), scan v across ~1 decade
+#   ξ = 2 + slope/δ   where slope = ∂depth/∂ln(v)
+# ──────────────────────────────────────────────────────────────
+[[rows]]
+v_um_s = # e.g. 5
+E_uJ   = # same as phase-1 mid value, e.g. 4.2
+depth_um = #
+width_um = #
+
+[[rows]]
+v_um_s = # e.g. 50
+E_uJ   = # same
+depth_um = #
+width_um = #
+
+# ──────────────────────────────────────────────────────────────
+# PHASE 3 (optional) — Full profile at one condition
+#   Cross-checks w₀ + beam profile type
+# ──────────────────────────────────────────────────────────────
+#[[profiles]]
+#v_um_s = 10
+#E_uJ   = 4.2
+#data = [
+#  [y_um, depth_um],
+#  ...
+#]
+
+# ──────────────────────────────────────────────────────────────
+# Bayesian priors (defaults shown — tune if you have prior info)
+# ──────────────────────────────────────────────────────────────
 [priors]
   [priors.Fth1]
   dist = "LogNormal"
-  mu = 0.0         # ln(1.0)
+  mu = 0.0         # ln(1.0 J/cm²)
   sigma = 1.5
   [priors.delta]
   dist = "LogNormal"
-  mu = -1.6        # ln(0.2)
+  mu = -1.6        # ln(0.2) µm
   sigma = 1.5
   [priors.xi]
   dist = "Uniform"
